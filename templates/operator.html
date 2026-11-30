@@ -198,6 +198,7 @@
                 if (job.Current_status === 'Pending') badgeClass = 'bg-warning text-dark';
                 if (job.Current_status === 'Printing') badgeClass = 'bg-primary';
                 if (job.Current_status === 'Completed') badgeClass = 'bg-success';
+                if (job.Current_status === 'Failed') badgeClass = 'bg-danger';
 
                 const row = `
                     <tr>
@@ -209,6 +210,7 @@
                         <td class="text-end px-3">
                             <button class="btn btn-sm btn-outline-primary" onclick="updateStatus(${job.Job_ID}, 'Printing')">Start Print</button>
                             <button class="btn btn-sm btn-success ms-1" onclick="updateStatus(${job.Job_ID}, 'Completed')">Mark Done</button>
+                            <button class="btn btn-sm btn-danger ms-1" onclick="updateStatus(${job.Job_ID}, 'Failed')">Print Failed</button>
                         </td>
                     </tr>
                 `;
